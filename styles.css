@@ -1,0 +1,710 @@
+/* ====================================
+   RESET E VARIÁVEIS GLOBAIS
+   ==================================== */
+
+/* Seletor universal (*) que aplica a todos os elementos */
+* {
+    /* Remove espaçamento externo padrão do navegador */
+    margin: 0;
+    /* Remove espaçamento interno padrão do navegador */
+    padding: 0;
+    /* Garante que padding/border sejam incluídos no tamanho total do elemento */
+    box-sizing: border-box;
+}
+
+/* Variáveis CSS globais (custom properties) reutilizáveis em toda a folha */
+:root {
+    /* DARK MODE - Cores principais */
+    --primary-color: #E50914;
+    --secondary-color: #221f1f;
+    --accent-color: #f5a623;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --bg-primary: #0f0f0f;
+    --bg-secondary: #1a1a1a;
+    --card-bg: rgba(0, 0, 0, 0.7);
+    --shadow-color: rgba(0, 0, 0, 0.7);
+
+    /* Animações */
+    --transition: 0.3s ease-in-out;
+
+    /* Tamanhos responsivos */
+    --card-size-desktop: 200px;
+    --card-size-tablet-large: 180px;
+    --card-size-tablet-small: 160px;
+    --card-size-mobile-large: 140px;
+    --card-size-mobile-small: 120px;
+
+    /* Fontes responsivas */
+    --title-size-desktop: 2.5rem;
+    --title-size-tablet-large: 2rem;
+    --title-size-tablet-small: 1.8rem;
+    --title-size-mobile-large: 1.5rem;
+    --title-size-mobile-small: 1.3rem;
+
+    /* Espaçamentos responsivos */
+    --gap-desktop: 40px;
+    --gap-tablet-large: 35px;
+    --gap-tablet-small: 25px;
+    --gap-mobile-large: 20px;
+    --gap-mobile-small: 15px;
+
+    /* Padding responsivo */
+    --main-padding-desktop: 60px 40px;
+    --main-padding-tablet: 40px 20px;
+    --main-padding-mobile: 30px 15px;
+}
+
+/* LIGHT MODE */
+.light-mode {
+    /* LIGHT MODE - Cores principais */
+    --primary-color: #E50914;
+    --secondary-color: #f8f8f8;
+    --accent-color: #f5a623;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ====================================
+   ESTILOS DO BODY (CORPO DA PÁGINA)
+   ==================================== */
+
+body {
+    /* Cria um gradiente diagonal usando as variáveis */
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    /* Define a cor dos textos como branco */
+    color: var(--text-primary);
+    /* Define a fonte padrão da página */
+    font-family: 'Segoe UI', Trebuchet MS, sans-serif;
+    /* Remove a barra de rolagem horizontal (evita transbordo) */
+    overflow-x: hidden;
+    /* Ativa flexbox para centralizar o conteúdo */
+    display: flex;
+    /* Centraliza horizontalmente (eixo X) */
+    justify-content: center;
+    /* Centraliza verticalmente (eixo Y) */
+    align-items: center;
+    /* Garante que o body ocupe pelo menos 100% da altura da tela */
+    min-height: 100vh;
+    /* Transição suave para mudanças de tema */
+    transition: background var(--transition), color var(--transition);
+}
+
+/* ====================================
+   ESTILOS DO MAIN (CONTEÚDO PRINCIPAL)
+   ==================================== */
+
+main {
+    /* Adiciona espaçamento interno: 60px acima/abaixo, 40px esquerda/direita */
+    padding: var(--main-padding-desktop);
+    /* Faz o main ocupar 100% da largura */
+    width: 100%;
+    /* Ativa flexbox */
+    display: flex;
+    /* Centraliza o conteúdo horizontalmente */
+    justify-content: center;
+}
+
+/* ====================================
+   SEÇÃO DE PERFIS
+   ==================================== */
+
+.profiles-section {
+    /* Define a largura máxima da seção (evita ficar muito largo em telas grandes) */
+    max-width: 1200px;
+    /* Centraliza a seção com margens automáticas */
+    margin: 0 auto;
+}
+
+/* Estilo do título "Quem está assistindo?" */
+.profiles-section h2 {
+    /* Aumenta o tamanho da fonte */
+    font-size: var(--title-size-desktop);
+    /* Adiciona espaço abaixo do título */
+    margin-bottom: 50px;
+    /* Alinha o texto ao centro */
+    text-align: center;
+    /* Define a cor do texto como branco */
+    color: var(--text-primary);
+    /* Define o peso da fonte (600 = semi-bold) */
+    font-weight: 600;
+    /* Aumenta o espaço entre as letras */
+    letter-spacing: 2px;
+}
+
+/* ====================================
+   LISTA DE PERFIS
+   ==================================== */
+
+.profiles {
+    /* Remove os pontos da lista (padrão de ul/li) */
+    list-style: none;
+    /* Ativa CSS Grid para layout em grades */
+    display: grid;
+    /* Cria colunas que se adaptam: mínimo 200px, máximo 1fr (flexível) */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Define o espaço entre os itens (40px horizontal e vertical) */
+    gap: var(--gap-desktop);
+    /* Alinha os itens ao centro horizontalmente dentro da grade */
+    justify-items: center;
+}
+
+/* ====================================
+   CARDS DOS PERFIS (LI)
+   ==================================== */
+
+.profile {
+    /* Muda o cursor para "mão" quando passa sobre o card */
+    cursor: pointer;
+    /* Aplica transição suave no tamanho e brilho ao passar o mouse */
+    transition: transform var(--transition), filter var(--transition);
+}
+
+.profile-link {
+    /* Faz o link ocupar todo o card */
+    display: block;
+    /* Mantém a cor do texto do card */
+    color: inherit;
+    /* Remove sublinhado padrão de links */
+    text-decoration: none;
+}
+
+/* ====================================
+   DETALHES DO PERFIL (LISTA ORDENADA)
+   ==================================== */
+
+.profile-details {
+    /* Remove os números da lista ordenada */
+    list-style: none;
+    /* Remove espaçamento padrão */
+    margin: 0;
+    padding: 0;
+    /* Usa posicionamento relativo para posicionar elementos filhos */
+    position: relative;
+    /* Define a largura do card */
+    width: var(--card-size-desktop);
+    /* Define a altura do card (quadrado) */
+    height: var(--card-size-desktop);
+    /* Esconde conteúdo que sai do tamanho definido */
+    overflow: hidden;
+    /* Arredonda os cantos do card */
+    border-radius: 8px;
+    /* Adiciona sombra profunda abaixo do card */
+    box-shadow: 0 8px 30px var(--shadow-color);
+    /* Ativa flexbox para centralizar conteúdo */
+    display: flex;
+    /* Define direção dos itens como coluna (vertical) */
+    flex-direction: column;
+    /* Centraliza items horizontalmente */
+    align-items: center;
+    /* Centraliza items verticalmente */
+    justify-content: center;
+}
+
+/* ====================================
+   ITEM DA IMAGEM DO PERFIL
+   ==================================== */
+
+.profile-image {
+    /* Remove espaçamento padrão */
+    margin: 0;
+    padding: 0;
+    /* Ocupa todo o espaço disponível */
+    width: 100%;
+    height: 100%;
+    /* Posicionamento relativo para o figure */
+    position: relative;
+}
+
+/* ====================================
+   ITEM DO NOME DO PERFIL
+   ==================================== */
+
+.profile-name {
+    /* Remove espaçamento padrão */
+    margin: 0;
+    padding: 0;
+    /* Posicionamento absoluto em relação ao .profile-details */
+    position: absolute;
+    /* Posiciona na parte inferior */
+    bottom: 0;
+    /* Alinha à esquerda */
+    left: 0;
+    /* Alinha à direita (ocupa 100% da largura) */
+    right: 0;
+    /* Cria um gradiente que desvanece de preto sólido para transparente */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    /* Define cor do texto como branco */
+    color: var(--text-primary);
+    /* Espaçamento interno: 30px acima, 10px lados, 15px baixo */
+    padding: 30px 10px 15px;
+    /* Aumenta o tamanho da fonte do nome */
+    font-size: 1.1rem;
+    /* Define o peso da fonte como semi-bold */
+    font-weight: 600;
+    /* Centraliza o texto */
+    text-align: center;
+    /* Transforma o texto em MAIÚSCULAS */
+    text-transform: uppercase;
+    /* Aumenta o espaço entre as letras */
+    letter-spacing: 1px;
+    /* Transição suave ao fazer hover */
+    transition: all var(--transition);
+}
+
+/* ====================================
+   IMAGEM DO PERFIL
+   ==================================== */
+
+.profile img {
+    /* Faz a imagem ocupar 100% da largura */
+    width: 100%;
+    /* Faz a imagem ocupar 100% da altura */
+    height: 100%;
+    /* Garante que a imagem preencha o espaço mantendo proporção (sem distorcer) */
+    object-fit: cover;
+    /* Transição suave no tamanho ao fazer hover */
+    transition: transform var(--transition);
+}
+
+/* ====================================
+   LEGENDA DO PERFIL (NOME) - REMOVIDO POIS AGORA É .profile-name
+   ==================================== */
+
+/* ====================================
+   EFEITOS AO PASSAR O MOUSE (HOVER)
+   ==================================== */
+
+/* Efeito quando passa o mouse sobre o card do perfil */
+.profile:hover {
+    /* Aumenta o tamanho do card em 5% (1.05 = 105%) */
+    transform: scale(1.05);
+    /* Aumenta o brilho da imagem em 20% */
+    filter: brightness(1.2);
+}
+
+/* Efeito quando passa o mouse sobre a imagem dentro do card */
+.profile:hover img {
+    /* Amplia a imagem em 10% (efeito de zoom) */
+    transform: scale(1.1);
+}
+
+/* Efeito quando passa o mouse sobre o nome do perfil */
+.profile:hover .profile-name {
+    /* Muda o gradiente de fundo para uma cor mais clara/vermelha */
+    background: linear-gradient(to top, rgba(248, 191, 99, 0.95), transparent);
+    /* Aumenta o padding inferior para efeito visual */
+    padding: 30px 10px 20px;
+}
+
+/* ====================================
+   EFEITO DE BRILHO ESPECIAL (PSEUDO-ELEMENTO)
+   ==================================== */
+
+/* ::before cria um elemento virtual antes do .profile-details para efeito de brilho */
+.profile-details::before {
+    /* Cria um espaço vazio que será o brilho */
+    content: '';
+    /* Posicionamento absoluto em relação ao .profile-details */
+    position: absolute;
+    /* Posiciona no topo do elemento */
+    top: 0;
+    /* Posiciona completamente fora da esquerda (-100%) */
+    left: -100%;
+    /* Largura igual ao .profile-details */
+    width: 100%;
+    /* Altura igual ao .profile-details */
+    height: 100%;
+    /* Cria um gradiente branco translúcido (da esquerda para direita) */
+    background: linear-gradient(90deg, transparent, rgb(255, 179, 179), transparent);
+    /* Transição suave */
+    transition: left var(--transition);
+    /* Coloca o brilho acima dos outros elementos (mais visível) */
+    z-index: 10;
+}
+
+/* Anima o brilho quando passa o mouse */
+.profile:hover .profile-details::before {
+    /* Move o brilho de esquerda para direita (da posição -100% para 100%) */
+    left: 100%;
+}
+
+/* ====================================
+   RESPONSIVIDADE PARA DIFERENTES DISPOSITIVOS
+   ==================================== */
+
+/* ====================================
+   DESKTOPS GRANDES (acima de 1440px)
+   ==================================== */
+
+@media (min-width: 1440px) {
+
+    /* Aumenta o tamanho do título em telas muito grandes */
+    .profiles-section h2 {
+        font-size: 3rem;
+        margin-bottom: 60px;
+        letter-spacing: 3px;
+    }
+
+    /* Aumenta o padding do main */
+    main {
+        padding: 80px 60px;
+    }
+
+    /* Aumenta o tamanho dos cards */
+    .profile-details {
+        width: 250px;
+        height: 250px;
+    }
+
+    /* Aumenta a fonte da legenda */
+    .profile-name {
+        font-size: 1.3rem;
+        padding: 40px 15px 20px;
+    }
+
+    /* Aumenta o espaço entre cards e organiza os perfis em fila horizontal */
+    .profiles {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+    }
+}
+
+/* ====================================
+   DESKTOPS MÉDIOS (1024px - 1439px)
+   ==================================== */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+    /* Tamanho padrão do título */
+    .profiles-section h2 {
+        font-size: var(--title-size-desktop);
+        margin-bottom: 50px;
+    }
+
+    /* Padding padrão do main */
+    main {
+        padding: var(--main-padding-desktop);
+    }
+
+    /* Tamanho padrão dos cards */
+    .profile-details {
+        width: var(--card-size-desktop);
+        height: var(--card-size-desktop);
+    }
+
+    /* Fonte padrão da legenda */
+    .profile-name {
+        font-size: 1.1rem;
+    }
+
+    /* Espaço padrão entre cards e organiza os perfis em fila horizontal */
+    .profiles {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: var(--gap-desktop);
+    }
+}
+
+/* ====================================
+   TABLETS GRANDES (769px - 1023px)
+   ==================================== */
+
+@media (min-width: 769px) and (max-width: 1023px) {
+
+    /* Reduz fonte do título em tablets grandes */
+    .profiles-section h2 {
+        font-size: var(--title-size-tablet-large);
+        margin-bottom: 40px;
+        letter-spacing: 1.5px;
+    }
+
+    /* Reduz padding do main */
+    main {
+        padding: var(--main-padding-tablet);
+    }
+
+    /* Ajusta a grade para 3 colunas em tablets grandes */
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: var(--gap-tablet-large);
+    }
+
+    /* Reduz tamanho dos cards */
+    .profile-details {
+        width: var(--card-size-tablet-large);
+        height: var(--card-size-tablet-large);
+    }
+
+    /* Ajusta fonte da legenda */
+    .profile-name {
+        font-size: 1rem;
+        padding: 25px 8px 12px;
+    }
+}
+
+/* ====================================
+   TABLETS PEQUENOS (481px - 768px)
+   ==================================== */
+
+@media (min-width: 481px) and (max-width: 768px) {
+
+    /* Reduz fonte do título em tablets pequenos */
+    .profiles-section h2 {
+        font-size: var(--title-size-tablet-small);
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    /* Reduz padding do main */
+    main {
+        padding: var(--main-padding-tablet);
+    }
+
+    /* Ajusta a grade para 2 colunas em tablets pequenos */
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: var(--gap-tablet-small);
+    }
+
+    /* Reduz tamanho dos cards */
+    .profile-details {
+        width: var(--card-size-tablet-small);
+        height: var(--card-size-tablet-small);
+    }
+
+    /* Reduz fonte da legenda */
+    .profile-name {
+        font-size: 0.95rem;
+        padding: 20px 8px 10px;
+    }
+
+    /* Reduz sombra para melhor performance */
+    .profile-details {
+        box-shadow: 0 6px 20px var(--shadow-color);
+    }
+}
+
+/* ====================================
+   CELULARES GRANDES (361px - 480px)
+   ==================================== */
+
+@media (min-width: 361px) and (max-width: 480px) {
+
+    /* Reduz fonte do título em celulares grandes */
+    .profiles-section h2 {
+        font-size: var(--title-size-mobile-large);
+        margin-bottom: 25px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Reduz padding do main */
+    main {
+        padding: var(--main-padding-mobile);
+    }
+
+    /* Ajusta a grade para 2 colunas em celulares grandes */
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: var(--gap-mobile-large);
+    }
+
+    /* Cards médios para celulares grandes */
+    .profile-details {
+        width: var(--card-size-mobile-large);
+        height: var(--card-size-mobile-large);
+    }
+
+    /* Ajusta fonte da legenda */
+    .profile-name {
+        font-size: 0.9rem;
+        padding: 18px 6px 8px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Reduz sombra para melhor performance */
+    .profile-details {
+        box-shadow: 0 4px 15px var(--shadow-color);
+    }
+}
+
+/* ====================================
+   CELULARES PEQUENOS (até 360px)
+   ==================================== */
+
+@media (max-width: 360px) {
+
+    /* Fonte mínima do título */
+    .profiles-section h2 {
+        font-size: var(--title-size-mobile-small);
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Padding mínimo do main */
+    main {
+        padding: 25px 10px;
+    }
+
+    /* Grade de 1 coluna em celulares muito pequenos */
+    .profiles {
+        grid-template-columns: 1fr;
+        gap: var(--gap-mobile-small);
+    }
+
+    /* Cards menores para telas muito pequenas */
+    .profile-details {
+        width: var(--card-size-mobile-small);
+        height: var(--card-size-mobile-small);
+    }
+
+    /* Fonte mínima da legenda */
+    .profile-name {
+        font-size: 0.85rem;
+        padding: 15px 5px 6px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Sombra mínima para melhor performance */
+    .profile-details {
+        box-shadow: 0 3px 10px var(--shadow-color);
+    }
+}
+
+/* ====================================
+   ORIENTAÇÃO LANDSCAPE EM DISPOSITIVOS MÓVEIS
+   ==================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    /* Ajusta o body para orientação landscape */
+    body {
+        min-height: auto;
+        padding: 20px 0;
+    }
+
+    /* Reduz padding do main em landscape */
+    main {
+        padding: 20px 15px;
+    }
+
+    /* Ajusta título para landscape */
+    .profiles-section h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    /* Ajusta grade para landscape */
+    .profiles {
+        gap: 15px;
+    }
+
+    /* Cards menores em landscape */
+    .profile-details {
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Fonte menor da legenda em landscape */
+    .profile-name {
+        font-size: 0.8rem;
+        padding: 12px 4px 5px;
+    }
+}
+
+/* ====================================
+   SUPORTE PARA TOUCH DEVICES
+   ==================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    /* Remove efeitos de hover em dispositivos touch */
+    .profile:hover {
+        transform: none;
+        filter: none;
+    }
+
+    .profile:hover .profile-image img {
+        transform: none;
+    }
+
+    .profile:hover .profile-name {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        padding: 30px 10px 15px;
+    }
+
+    /* Remove efeito de brilho em touch devices */
+    .profile figure::before {
+        display: none;
+    }
+
+    /* Aumenta área de toque para melhor usabilidade */
+    .profile {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* ====================================
+   SUPORTE PARA TELAS DE ALTA RESOLUÇÃO (RETINA)
+   ==================================== */
+
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+
+    /* Melhora qualidade das sombras em telas retina */
+    .profile-details {
+        box-shadow: 0 8px 30px var(--shadow-color);
+    }
+
+    /* Ajusta gradientes para melhor aparência */
+    body {
+        background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+    }
+}
+
+/* ====================================
+   SUPORTE PARA IMPRESSÃO
+   ==================================== */
+
+@media print {
+
+    /* Remove gradientes e cores de fundo para impressão */
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Ajusta layout para impressão */
+    main {
+        padding: 0;
+    }
+
+    .profiles-section h2 {
+        color: black;
+        font-size: 18pt;
+        margin-bottom: 20pt;
+    }
+
+    /* Remove efeitos visuais para impressão */
+    .profile-details {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+
+    .profile-name {
+        background: white;
+        color: black;
+        position: static;
+        padding: 10pt 0 0 0;
+    }
+}

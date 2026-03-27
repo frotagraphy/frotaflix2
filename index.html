@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FROTAFLIX</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <main>
+        <section class="profiles-section">
+            <h2>O que você quer ver hoje?</h2>
+            <ul class="profiles">
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="profile-details profile-link" aria-label="Acessar catálogo Audiovisual">
+                        <figure class="profile-image">
+                            <img src="/assets/AUDIOVISUAL.jpg" alt="Perfil Audiovisual">
+                            <figcaption class="profile-name">AUDIOVISUAL</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="profile-details profile-link" aria-label="Acessar catálogo Design">
+                        <figure class="profile-image">
+                            <img src="/assets/DESIGN.jpg" alt="Perfil Design">
+                            <figcaption class="profile-name">DESIGN</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="profile-details profile-link" aria-label="Acessar catálogo Fotos">
+                        <figure class="profile-image">
+                            <img src="/assets/FOTOS.gif" alt="Perfil Fotos">
+                            <figcaption class="profile-name">FOTOS</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" class="profile-details profile-link" aria-label="Acessar catálogo Outros">
+                        <figure class="profile-image">
+                            <img src="/assets/OUTROS.jpg" alt="Perfil Outros">
+                            <figcaption class="profile-name">OUTROS</figcaption>
+                        </figure>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        const profileLinks = document.querySelectorAll('.profile-link');
+
+        profileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const profileName = link.querySelector('.profile-name')?.textContent?.trim();
+                const profileImage = link.querySelector('img')?.src;
+
+                if (profileName) {
+                    localStorage.setItem('perfilAtivoNome', profileName);
+                }
+                if (profileImage) {
+                    localStorage.setItem('perfilAtivoImagem', profileImage);
+                }
+            });
+        });
+    </script>
+
+    <!-- Script para alternância de tema -->
+    <script src="/_js/index.js"></script>
+</body>
+</html>
